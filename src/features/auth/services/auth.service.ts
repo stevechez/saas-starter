@@ -1,5 +1,5 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { env } from '@/lib/env/env';
+import { publicEnv } from '@/lib/env/env';
 import type { LoginInput, SignupInput } from '../validation/auth.schema';
 
 export async function signInWithPassword({ email, password }: LoginInput) {
@@ -15,7 +15,7 @@ export async function signUpWithPassword({ email, password }: Omit<SignupInput, 
 		email,
 		password,
 		options: {
-			emailRedirectTo: `${env.APP_URL}/login`,
+			emailRedirectTo: `${publicEnv.APP_URL}/login`,
 		},
 	});
 }

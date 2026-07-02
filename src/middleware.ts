@@ -1,16 +1,17 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { publicEnv } from '@/lib/env/env';
 import type { Database } from '@/types/database';
 
 const PROTECTED_PREFIX = '/dashboard';
 const AUTH_ROUTES = ['/login', '/signup'];
 
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
 	let response = NextResponse.next({ request });
 
 	const supabase = createServerClient<Database>(
-		process.env.NEXT_PUBLIC_SUPABASE_URL!,
-		process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+		publicEnv.SUPABASE_URL,
+		publicEnv.SUPABASE_ANON_KEY,
 		{
 			cookies: {
 				getAll: () => request.cookies.getAll(),

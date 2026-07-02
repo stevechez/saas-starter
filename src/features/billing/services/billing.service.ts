@@ -1,6 +1,6 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { supabaseAdmin } from '@/lib/supabase/admin';
-import { env } from '@/lib/env/env';
+import { publicEnv } from '@/lib/env/env';
 import { getLemonSqueezyConfig } from '../env';
 import type { Subscription } from '../types/billing';
 import type { SubscriptionAttributes } from '../validation/webhook.schema';
@@ -49,7 +49,7 @@ export async function createCheckoutUrl(
 						custom: { organization_id: organizationId },
 					},
 					product_options: {
-						redirect_url: `${env.APP_URL}/dashboard/billing?checkout=success`,
+						redirect_url: `${publicEnv.APP_URL}/dashboard/billing?checkout=success`,
 					},
 				},
 				relationships: {
