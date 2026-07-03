@@ -6,7 +6,13 @@ export const metadata: Metadata = {
 	title: 'Sign in — SaaS Starter',
 };
 
-export default function LoginPage() {
+type Props = {
+	searchParams: Promise<{ next?: string }>;
+};
+
+export default async function LoginPage({ searchParams }: Props) {
+	const { next } = await searchParams;
+
 	return (
 		<Card>
 			<CardHeader>
@@ -14,7 +20,7 @@ export default function LoginPage() {
 				<CardDescription>Enter your email and password to access your account.</CardDescription>
 			</CardHeader>
 			<CardContent>
-				<LoginForm />
+				<LoginForm next={next} />
 			</CardContent>
 		</Card>
 	);

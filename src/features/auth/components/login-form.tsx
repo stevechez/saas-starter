@@ -11,7 +11,11 @@ import { Label } from '@/components/ui/label';
 import { loginAction } from '../actions/auth.actions';
 import { loginSchema, type LoginInput } from '../validation/auth.schema';
 
-export function LoginForm() {
+type Props = {
+	next?: string;
+};
+
+export function LoginForm({ next }: Props) {
 	const [isPending, startTransition] = useTransition();
 
 	const {
@@ -25,7 +29,7 @@ export function LoginForm() {
 
 	function onSubmit(values: LoginInput) {
 		startTransition(async () => {
-			const result = await loginAction(values);
+			const result = await loginAction(values, next);
 
 			if (!result.success) {
 				toast.error(result.error);

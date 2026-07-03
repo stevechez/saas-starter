@@ -5,7 +5,14 @@ import { loginSchema, signupSchema } from '../validation/auth.schema';
 import { signInWithPassword, signUpWithPassword, signOut } from '../services/auth.service';
 import type { ActionResult } from '../types/auth';
 
-export async function loginAction(input: unknown): Promise<ActionResult> {
+// Only follow same-origin, relative paths. `next` comes from a query param
+// (round-tripped through proxy.ts) and must never be trusted as an absolute
+// or protocol-relative URL — that would be an open redirect.
+function isSafeRedirectPath(path: string): boolean {
+	return path.startsWith('/') && !path.startsWith('//') && !path.includes('://');
+}
+
+export async function loginAction(input: unknown, next?: string): Promise<ActionResult> {
 	const parsed = loginSchema.safeParse(input);
 
 	if (!parsed.success) {
@@ -18,7 +25,7 @@ export async function loginAction(input: unknown): Promise<ActionResult> {
 		return { success: false, error: 'Invalid email or password.' };
 	}
 
-	redirect('/dashboard');
+	redirect(next && isSafeRedirectPath(next) ? next : '/dashboard');
 }
 
 export async function signupAction(input: unknown): Promise<ActionResult> {
