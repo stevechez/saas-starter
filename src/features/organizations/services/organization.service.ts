@@ -206,6 +206,73 @@ export async function inviteMember(
 	return { success: true };
 }
 
+export async function renameOrganization(
+	organizationId: string,
+	name: string,
+): Promise<Organization> {
+	const supabase = await createServerSupabaseClient();
+
+	const { data, error } = await supabase
+		.from('app_organizations')
+		.update({ name })
+		.eq('id', organizationId)
+		.select()
+		.single();
+
+	if (error) throw error;
+
+	return data;
+}
+
+type DeleteResult =
+	| { success: true }
+	| { success: false; error: string };
+
+// Statuses where Lemon Squeezy still considers the org a paying (or
+// about-to-be-billed) customer. Deleting the org here would orphan that
+// subscription — the customer keeps getting charged after losing access.
+const BLOCKING_SUBSCRIPTION_STATUSES = new Set([
+	'on_trial',
+	'active',
+	'paused',
+	'past_due',
+	'unpaid',
+]);
+
+export async function deleteOrganization(organizationId: string): Promise<DeleteResult> {
+	const supabase = await createServerSupabaseClient();
+
+	// Read directly rather than importing the billing feature: organizations
+	// must stay removable-safe even when billing isn't installed, so this
+	// checks the table directly instead of taking a dependency on another
+	// feature module.
+	const { data: subscription, error: subscriptionError } = await supabase
+		.from('app_subscriptions')
+		.select('status')
+		.eq('organization_id', organizationId)
+		.maybeSingle();
+
+	if (subscriptionError) throw subscriptionError;
+
+	if (subscription && BLOCKING_SUBSCRIPTION_STATUSES.has(subscription.status)) {
+		return {
+			success: false,
+			error: 'This organization has an active subscription. Cancel billing before deleting it.',
+		};
+	}
+
+	const { error: deleteError } = await supabase
+		.from('app_organizations')
+		.delete()
+		.eq('id', organizationId);
+
+	if (deleteError) {
+		return { success: false, error: 'Could not delete the organization. Please try again.' };
+	}
+
+	return { success: true };
+}
+
 type RemoveResult =
 	| { success: true }
 	| { success: false; error: string };

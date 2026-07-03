@@ -4,16 +4,22 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createOrganizationSchema, inviteMemberSchema } from '../validation/organization.schema';
+import {
+	createOrganizationSchema,
+	inviteMemberSchema,
+	renameOrganizationSchema,
+} from '../validation/organization.schema';
 import {
 	ACTIVE_ORGANIZATION_COOKIE,
 	createOrganization,
+	deleteOrganization,
 	getCurrentOrganization,
 	getMembershipRole,
 	getOrganizationMembers,
 	getUserOrganizations,
 	inviteMember,
 	removeMember,
+	renameOrganization,
 } from '../services/organization.service';
 import type { CurrentOrganization, Organization, OrganizationMember } from '../types/organization';
 
@@ -146,4 +152,50 @@ export async function removeMemberAction(
 	}
 
 	return result;
+}
+
+export async function renameOrganizationAction(
+	organizationId: string,
+	input: unknown,
+): Promise<ActionResult> {
+	const user = await requireUser();
+	const parsed = renameOrganizationSchema.safeParse(input);
+
+	if (!parsed.success) {
+		const firstIssue = parsed.error.issues[0];
+		return { success: false, error: firstIssue?.message ?? 'Invalid organization name.' };
+	}
+
+	const role = await getMembershipRole(organizationId, user.id);
+
+	if (role !== 'owner' && role !== 'admin') {
+		return { success: false, error: 'Only owners and admins can rename this organization.' };
+	}
+
+	await renameOrganization(organizationId, parsed.data.name);
+	revalidatePath('/dashboard/organization');
+	revalidatePath('/dashboard');
+
+	return { success: true };
+}
+
+export async function deleteOrganizationAction(organizationId: string): Promise<ActionResult> {
+	const user = await requireUser();
+	const role = await getMembershipRole(organizationId, user.id);
+
+	if (role !== 'owner') {
+		return { success: false, error: 'Only the organization owner can delete it.' };
+	}
+
+	const result = await deleteOrganization(organizationId);
+
+	if (!result.success) {
+		return result;
+	}
+
+	const cookieStore = await cookies();
+	cookieStore.delete(ACTIVE_ORGANIZATION_COOKIE);
+
+	revalidatePath('/dashboard');
+	redirect('/dashboard');
 }
