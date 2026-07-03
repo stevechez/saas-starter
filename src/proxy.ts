@@ -6,7 +6,7 @@ import type { Database } from '@/types/database';
 const PROTECTED_PREFIX = '/dashboard';
 const AUTH_ROUTES = ['/login', '/signup'];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
 	let response = NextResponse.next({ request });
 
 	const supabase = createServerClient<Database>(
