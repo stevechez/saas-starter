@@ -1,0 +1,19 @@
+{
+	"name": "create-forge",
+	"version": "0.1.0",
+	"description": "Scaffold a production-ready Next.js + Supabase SaaS app with zero architectural decisions.",
+	"license": "MIT",
+	"type": "module",
+	"bin": {
+		"create-forge": "./bin/create-forge.js"
+	},
+	"files": [
+		"bin"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
