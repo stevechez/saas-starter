@@ -42,6 +42,19 @@
   and in the source migration file, then re-verified by simulating the
   `authenticated` role directly in SQL for two different users — correct data,
   correct cross-tenant isolation, no recursion. See `docs/DECISIONS.md`.
+- **2026-07-03:** live migration history (`list_migrations`) has four
+  entries — `add_app_projects_updated_at`, `multi_tenant_organizations`,
+  `harden_organizations_functions`, `fix_organization_members_rls_recursion`
+  — that don't correspond 1:1 to the three files in
+  `supabase/migrations/`. Worth reconciling at some point so the checked-in
+  migrations are the actual source of truth. One concrete drift this
+  caused: `harden_organizations_functions` recreated
+  `is_organization_member`/`is_organization_admin` (fixing their mutable
+  search_path) but didn't re-apply the anon revoke from the original
+  migration, leaving both anon-executable per the security advisor — not
+  exploitable (both gate on `auth.uid()`, which is `NULL` for anon) but
+  fixed live via a new `revoke_anon_execute_organization_functions`
+  migration to match the documented intent.
 
 ## Multi-tenant (Phase 3)
 
@@ -64,9 +77,11 @@
       raw body, generic upsert covering every `subscription_*` event
 - [x] `/dashboard/billing` page + nav entry
 - [x] `tsc`/`eslint` clean
-- [ ] **Not yet applied to the live database** — migration
-      `supabase/migrations/20260702020000_create_subscriptions.sql` exists
-      but hasn't been run against the connected Supabase project.
+- [x] Applied to the live database (2026-07-03) — migration
+      `supabase/migrations/20260702020000_create_subscriptions.sql` run
+      against `uyytsakioaexrcopgqee` as `create_app_subscriptions`.
+      Verified via `list_tables`: RLS enabled, FK to `app_organizations`,
+      correct columns/constraints.
 - [ ] **Not yet live-testable** — needs real credentials:
       `LEMONSQUEEZY_API_KEY`, `LEMONSQUEEZY_STORE_ID`,
       `LEMONSQUEEZY_VARIANT_ID`, `LEMONSQUEEZY_WEBHOOK_SECRET` (see
