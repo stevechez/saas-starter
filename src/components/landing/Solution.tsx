@@ -15,7 +15,7 @@ export function Solution() {
 				</h2>
 
 				<p className="mt-4 max-w-xl text-muted-foreground">
-					BlueprintOS removes SaaS setup complexity by enforcing a fixed set of rules for
+					Forge removes SaaS setup complexity by enforcing a fixed set of rules for
 					every generated application.
 				</p>
 

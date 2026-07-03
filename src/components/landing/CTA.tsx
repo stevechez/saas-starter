@@ -11,7 +11,7 @@ export function CTA() {
 
 				<div className="flex flex-col gap-3 sm:flex-row">
 					<Button asChild size="lg">
-						<Link href="/signup">Get BlueprintOS</Link>
+						<Link href="/signup">Get Forge</Link>
 					</Button>
 					<Button asChild variant="outline" size="lg">
 						<Link href="/signup">Try CLI Install</Link>

@@ -16,7 +16,7 @@ export function CliExperience() {
 					The entire system starts with one command
 				</h2>
 
-				<Terminal lines={['npx create-blueprintos my-app']} className="mt-8 max-w-md" />
+				<Terminal lines={['npx create-forge my-app']} className="mt-8 max-w-md" />
 
 				<p className="mt-8 text-sm font-medium text-muted-foreground">The CLI:</p>
 				<ul className="mt-4 flex flex-col gap-3">

@@ -4,7 +4,7 @@ const STEPS = [
 	{
 		number: '01',
 		title: 'Create project',
-		command: ['npx create-blueprintos my-app'],
+		command: ['npx create-forge my-app'],
 	},
 	{
 		number: '02',

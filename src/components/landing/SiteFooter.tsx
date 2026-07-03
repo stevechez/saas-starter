@@ -5,7 +5,7 @@ export function SiteFooter() {
 		<footer className="border-t border-border px-6 py-10">
 			<div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
 				<p className="text-sm text-muted-foreground">
-					© {new Date().getFullYear()} BlueprintOS. All rights reserved.
+					© {new Date().getFullYear()} BuildRail Forge. All rights reserved.
 				</p>
 				<div className="flex items-center gap-6">
 					<a

@@ -1,8 +1,8 @@
 const ROWS = [
-	{ boilerplate: 'Flexible architecture', blueprintos: 'Constrained architecture' },
-	{ boilerplate: 'Developer decides structure', blueprintos: 'Structure is enforced' },
-	{ boilerplate: 'Setup is manual', blueprintos: 'Setup is automated' },
-	{ boilerplate: 'Many ways to build', blueprintos: 'One correct way' },
+	{ boilerplate: 'Flexible architecture', forge: 'Constrained architecture' },
+	{ boilerplate: 'Developer decides structure', forge: 'Structure is enforced' },
+	{ boilerplate: 'Setup is manual', forge: 'Setup is automated' },
+	{ boilerplate: 'Many ways to build', forge: 'One correct way' },
 ];
 
 export function Philosophy() {
@@ -16,7 +16,7 @@ export function Philosophy() {
 				<div className="mt-10 overflow-hidden rounded-lg border border-border">
 					<div className="grid grid-cols-2 border-b border-border bg-muted/50 text-sm font-medium">
 						<div className="px-4 py-3">Traditional boilerplates</div>
-						<div className="border-l border-border px-4 py-3">BlueprintOS</div>
+						<div className="border-l border-border px-4 py-3">Forge</div>
 					</div>
 					{ROWS.map((row) => (
 						<div
@@ -25,14 +25,14 @@ export function Philosophy() {
 						>
 							<div className="px-4 py-3 text-muted-foreground">{row.boilerplate}</div>
 							<div className="border-l border-border px-4 py-3 text-foreground">
-								{row.blueprintos}
+								{row.forge}
 							</div>
 						</div>
 					))}
 				</div>
 
 				<p className="mt-10 border-t border-border pt-8 text-lg font-medium">
-					BlueprintOS removes freedom in exchange for reliability.
+					Forge removes freedom in exchange for reliability.
 				</p>
 			</div>
 		</section>

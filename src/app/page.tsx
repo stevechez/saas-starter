@@ -13,9 +13,9 @@ import { Audience } from '@/components/landing/Audience';
 import { CTA } from '@/components/landing/CTA';
 
 export const metadata: Metadata = {
-	title: 'BlueprintOS — Production SaaS apps without architectural decisions',
+	title: 'Forge by BuildRail — Production SaaS apps without architectural decisions',
 	description:
-		'BlueprintOS is a deterministic development system that installs a working SaaS foundation in minutes using a single CLI command.',
+		'Forge is a deterministic development system that installs a working SaaS foundation in minutes using a single CLI command.',
 };
 
 export default function Home() {
